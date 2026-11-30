@@ -5,7 +5,7 @@ export function EvidenceFigure({ evidence, priority = false }: { evidence: Evide
   const { src, alt, caption, reportFigure, dark, highlights } = evidence
   const label = `${evidence.figureLabel ?? 'Report figure'} ${reportFigure}`
   return (
-    <figure className="evidence">
+    <figure className="evidence" data-reveal>
       <div className="evidence-scroll" tabIndex={0} role="region" aria-label={`${label}, scrollable`}>
         {/* Screenshots are 2x retina captures: never shrink below half their pixel width, so terminal text stays at its original size. */}
         <div
@@ -17,7 +17,7 @@ export function EvidenceFigure({ evidence, priority = false }: { evidence: Evide
             <span
               key={i}
               className="evidence-mark"
-              style={{ top: `${h.top}%`, height: `${h.height}%` }}
+              style={{ top: `${h.top}%`, height: `${h.height}%`, '--d': `${450 + i * 200}ms` } as React.CSSProperties}
               aria-hidden="true"
             />
           ))}

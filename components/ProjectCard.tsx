@@ -10,6 +10,7 @@ export function ProjectCard({
   priority = false,
   wide = false,
   flip = false,
+  style,
 }: {
   project: Project
   priority?: boolean
@@ -17,10 +18,11 @@ export function ProjectCard({
   wide?: boolean
   /** Wide card with the screenshot on the right. */
   flip?: boolean
+  style?: React.CSSProperties
 }) {
   const href = project.caseStudy ? `/work/${project.slug}` : `/work#${project.slug}`
   return (
-    <article className={['card', wide && 'card--wide', flip && 'card--flip'].filter(Boolean).join(' ')}>
+    <article className={['card', wide && 'card--wide', flip && 'card--flip'].filter(Boolean).join(' ')} data-reveal style={style}>
       {project.image && (
         <div className="card-media">
           <Image

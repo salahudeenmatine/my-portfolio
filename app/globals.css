@@ -1890,6 +1890,351 @@ html {
 }
 
 /* ------------------------------------------------------------------
+   Pass 4: more motion
+   Scroll reveals only apply once html.motion is set (JS on, motion allowed),
+   so content never depends on the script to be seen.
+   ------------------------------------------------------------------ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 650ms var(--ease-out),
+    transform 650ms var(--ease-out),
+    filter 650ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Cards keep their own hover transitions once revealed. */
+.motion .card[data-reveal].is-visible {
+  transition:
+    opacity 650ms var(--ease-out) var(--d, 0ms),
+    transform 650ms var(--ease-out) var(--d, 0ms),
+    filter 650ms var(--ease-out) var(--d, 0ms),
+    border-color 200ms ease;
+}
+
+/* Wide cards slide in from their image side (desktop) and wipe the screenshot open. */
+@media (min-width: 62rem) {
+  .motion .card--wide[data-reveal] {
+    transform: translateX(-32px);
+  }
+
+  .motion .card--flip[data-reveal] {
+    transform: translateX(32px);
+  }
+}
+
+.motion .card--wide[data-reveal] .card-media img {
+  clip-path: inset(0 100% 0 0);
+  transition:
+    clip-path 900ms var(--ease-out) 200ms,
+    transform 300ms var(--ease-out);
+}
+
+.motion .card--flip[data-reveal] .card-media img {
+  clip-path: inset(0 0 0 100%);
+}
+
+.motion .card--wide[data-reveal].is-visible .card-media img {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Timeline: the line draws down, then each stop lands. */
+.timeline::before {
+  transform-origin: top;
+}
+
+.motion .timeline[data-reveal] {
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+
+.motion .timeline[data-reveal]::before {
+  transform: scaleY(0);
+  transition: transform 1200ms var(--ease-out);
+}
+
+.motion .timeline.is-visible::before {
+  transform: scaleY(1);
+}
+
+.motion .timeline-item[data-reveal] {
+  transform: translateY(24px);
+}
+
+.motion .timeline-item[data-reveal]::before {
+  transform: scale(0.4);
+  opacity: 0;
+  transition:
+    transform 500ms var(--ease-out) calc(var(--d, 0ms) + 250ms),
+    opacity 300ms ease calc(var(--d, 0ms) + 250ms);
+}
+
+.motion .timeline-item.is-visible::before {
+  transform: none;
+  opacity: 1;
+}
+
+/* Section headings: a short rule draws in under the h2. */
+.section-head h2 {
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+.section-head h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform-origin: left;
+}
+
+.motion .section-head[data-reveal] h2::after {
+  transform: scaleX(0);
+  transition: transform 700ms var(--ease-out) 300ms;
+}
+
+.motion .section-head.is-visible h2::after {
+  transform: scaleX(1);
+}
+
+/* Pointer glow on cards (set by components/Motion.tsx). */
+.card::after,
+.exp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    20rem circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--color-accent) 9%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.card > *,
+.exp-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::after,
+  .exp-card:hover::after {
+    opacity: 1;
+  }
+
+  .card:hover .card-body,
+  .exp-card:hover > * {
+    transform: translateY(-2px);
+  }
+
+  .tag {
+    transition:
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .card:hover .tag {
+    border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-rule));
+  }
+}
+
+.card-body,
+.exp-card > * {
+  transition: transform 250ms var(--ease-out);
+}
+
+/* Link underlines draw in. */
+.text-link,
+.stat-label a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition: background-size 250ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Terminal: the alert lands with a single ring. */
+@keyframes alert-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(248 113 113 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(248 113 113 / 0);
+  }
+}
+
+.term-line--alert {
+  animation:
+    rise 260ms ease-out both,
+    alert-ring 900ms var(--ease-out) 200ms 2;
+}
+
+/* Ticker */
+.ticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-block: 1px solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+.ticker-mask {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 45s linear infinite;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker:hover .ticker-track,
+.ticker.is-paused .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.9rem 0 0.9rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  color: var(--color-graphite);
+  white-space: nowrap;
+}
+
+.ticker-track span::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0.7;
+}
+
+.ticker-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: 0.5rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-graphite);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.ticker-toggle:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.ticker-toggle:active {
+  transform: scale(0.92);
+}
+
+.ledger-band {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Case studies: proof outlines draw on as the figure arrives. */
+.motion .evidence[data-reveal] .evidence-mark {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 700ms var(--ease-out) var(--d, 450ms);
+}
+
+.motion .evidence[data-reveal].is-visible .evidence-mark {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Reading progress on case studies (scroll-driven where supported). */
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    height: 2px;
+    background: var(--color-accent);
+    transform-origin: left;
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes read {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+  }
+
+  .read-progress {
+    animation: none !important;
+    display: none;
+  }
+
+  .card-body,
+  .exp-card > * {
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
    Print: the site doubles as a readable document
    ------------------------------------------------------------------ */
 @media print {

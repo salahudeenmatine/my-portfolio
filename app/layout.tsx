@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import { site } from '@/content/site'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
+import { Motion } from '@/components/Motion'
 import './globals.css'
 
 // Fonts are self-hosted (OFL licences in app/fonts), so builds never depend on Google Fonts.
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        <Motion />
       </body>
     </html>
   )

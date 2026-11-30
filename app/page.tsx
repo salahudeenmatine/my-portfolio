@@ -8,6 +8,8 @@ import { CvAction } from '@/components/CvAction'
 import { Inline } from '@/components/Inline'
 import { HeroTerminal } from '@/components/HeroTerminal'
 import { Arrow } from '@/components/Arrow'
+import { CountUp } from '@/components/CountUp'
+import { Ticker } from '@/components/Ticker'
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -35,7 +37,24 @@ const proof = [
   { value: '2024–26', label: 'client OSINT investigations at ISECOM', href: '/experience#isecom' },
 ]
 
+const tools = [
+  'Microsoft Sentinel',
+  'KQL',
+  'Log Analytics',
+  'Entra ID',
+  'Burp Suite',
+  'SpiderFoot',
+  'Shodan',
+  'WHOIS and DNS',
+  'Python',
+  'Code review',
+  'Prompt injection',
+  'Nmap',
+]
+
 const delay = (i: number) => ({ '--d': `${i * 90}ms` }) as CSSProperties
+/** Sibling stagger for scroll reveals: 70ms apart, capped. */
+const stagger = (i: number) => ({ '--d': `${Math.min(i, 5) * 70}ms` }) as CSSProperties
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured)
@@ -83,16 +102,20 @@ export default function Home() {
         </div>
       </section>
 
+      <Ticker items={tools} />
+
       <section className="ledger-band" aria-labelledby="ledger-title">
         <div className="wrap">
           <h2 id="ledger-title" className="sr-only">
             Results at a glance
           </h2>
           <ul className="ledger">
-            {proof.map((p) => (
-              <li key={p.value}>
+            {proof.map((p, i) => (
+              <li key={p.value} data-reveal style={stagger(i)}>
                 <Link href={p.href} className="ledger-row">
-                  <span className="ledger-value">{p.value}</span>
+                  <span className="ledger-value">
+                    <CountUp value={p.value} />
+                  </span>
                   <span className="ledger-label">{p.label}</span>
                   <Arrow className="arrow ledger-arrow" />
                 </Link>
@@ -104,7 +127,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="work-title">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div>
               <h2 id="work-title">Investigations and assessments</h2>
               <p>Each one is published with its evidence, and with the limits of what it shows.</p>
@@ -117,8 +140,8 @@ export default function Home() {
             {featured.map((p, i) => (
               <ProjectCard key={p.slug} project={p} priority={i === 0} wide flip={i % 2 === 1} />
             ))}
-            {others.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+            {others.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} style={stagger(i)} />
             ))}
           </div>
         </div>
@@ -126,7 +149,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="experience-title">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div>
               <h2 id="experience-title">Where I’ve done this for real</h2>
             </div>
@@ -135,8 +158,8 @@ export default function Home() {
             </Link>
           </div>
 
-          <ol className="timeline">
-            <li className="timeline-item">
+          <ol className="timeline" data-reveal>
+            <li className="timeline-item" data-reveal style={stagger(1)}>
               <article className="exp-card exp-card--main" aria-labelledby="isecom-title">
                 <div className="exp-top">
                   <div>
@@ -172,7 +195,7 @@ export default function Home() {
               </article>
             </li>
 
-            <li className="timeline-item">
+            <li className="timeline-item" data-reveal style={stagger(2)}>
               <article className="exp-card" aria-labelledby="degree-title">
                 <div className="exp-top">
                   <div>
@@ -188,7 +211,7 @@ export default function Home() {
               </article>
             </li>
 
-            <li className="timeline-item">
+            <li className="timeline-item" data-reveal style={stagger(3)}>
               <article className="exp-card" aria-labelledby="bigbus-title">
                 <div className="exp-top">
                   <div>
@@ -213,14 +236,14 @@ export default function Home() {
 
       <section className="section" aria-labelledby="tools-title">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div>
               <h2 id="tools-title">Tools, and where I actually used them</h2>
             </div>
           </div>
           <dl className="toolkit">
-            {toolsUsed.map((t) => (
-              <div key={t.tools}>
+            {toolsUsed.map((t, i) => (
+              <div key={t.tools} data-reveal style={stagger(i)}>
                 <dt>{t.tools}</dt>
                 <dd>
                   <Inline text={t.where} />

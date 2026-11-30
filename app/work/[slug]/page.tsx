@@ -119,6 +119,7 @@ export default async function CaseStudyPage({ params }: Params) {
 
   return (
     <article aria-labelledby="study-title">
+      <div className="read-progress" aria-hidden="true" />
       <section className="section">
         <div className="wrap">
           <Row>
