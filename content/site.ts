@@ -6,8 +6,6 @@ export const site = {
   name: 'Salahudeen Matine',
   url: 'https://salahudeenmatine.vercel.app',
   role: 'Security analyst: SOC, detection and OSINT',
-  /** Short specialism line shown above the name. */
-  focus: ['SOC investigation', 'Detection engineering', 'OSINT'],
   location: 'London, UK',
   availability: 'Available now',
   email: 'salahmatine@gmail.com',
