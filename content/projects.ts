@@ -1,4 +1,7 @@
+import type { StaticImageData } from 'next/image'
 import type { WorkType } from './work-types'
+import sentinelCard from './work/sentinel/fig-incident.png'
+import snapstoreCard from './work/snapstore/fig-traversal.png'
 
 export type ProjectLink = { label: string; href: string }
 
@@ -24,9 +27,38 @@ export type Project = {
   onHome?: boolean
   /** Link text used on the homepage, e.g. "More on the Attack Surface Mapper". */
   moreLabel?: string
+  /** Large card with a screenshot on the homepage. */
+  featured?: boolean
+  image?: { src: StaticImageData; alt: string }
+  /** Short skill tags for cards. */
+  tags?: string[]
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'sentinel',
+    title: 'Microsoft Sentinel SOC investigation',
+    type: 'lab',
+    facts: ['November 2026', 'Simulated Okta logs', 'Public repository'],
+    summary:
+      'Ingested simulated Okta logs into Sentinel, traced an admin account that granted itself super-admin and tampered with other users’ MFA in three minutes, then built a KQL rule that raised Incident #1 and triaged it.',
+    description: [
+      'An end-to-end SOC lab in Microsoft Sentinel using Microsoft’s own training data, not a live attack. I built the ingestion pipeline (Logs Ingestion API, DCE, DCR and a least-privilege Entra app), investigated the logs in KQL, wrote a detection rule and triaged the incident it generated.',
+      'The fixed five-minute `bin()` version of the rule missed one of the five actions, so I rebuilt it as a rolling window and checked it against five positive and negative test cases.',
+    ],
+    limits: [
+      '36 simulated events: enough to prove the rule fires, far too few to measure a false-positive rate.',
+      'AI-guided: I wrote the investigation queries and made the triage calls; the rolling-window rule and much of the write-up were developed with AI help.',
+    ],
+    links: [
+      { label: 'Read the case study', href: '/work/sentinel' },
+      { label: 'View the repository', href: 'https://github.com/salahudeenmatine/microsoft-sentinel-soc-investigation' },
+    ],
+    caseStudy: true,
+    featured: true,
+    image: { src: sentinelCard, alt: 'Microsoft Sentinel Incident 1, Suspicious Okta Privileged Activity, High severity, with the account and IP entity graph.' },
+    tags: ['Microsoft Sentinel', 'KQL', 'Detection engineering', 'Incident triage'],
+  },
   {
     slug: 'snapstore',
     title: 'Snapstore security assessment',
@@ -50,6 +82,9 @@ export const projects: Project[] = [
       { label: 'View the repository', href: 'https://github.com/salahudeenmatine/snapstore-security-assessment' },
     ],
     caseStudy: true,
+    featured: true,
+    image: { src: snapstoreCard, alt: 'Terminal: a path traversal request to /jobs returns the contents of /etc/passwd.' },
+    tags: ['Code review', 'SSRF', 'SQL injection', 'Memory safety'],
   },
   {
     slug: 'attack-surface-mapper',
@@ -71,6 +106,7 @@ export const projects: Project[] = [
     ],
     onHome: true,
     moreLabel: 'More on the Attack Surface Mapper',
+    tags: ['Python', 'Recon', 'DNS'],
   },
   {
     slug: 'crypto-framework',
@@ -92,8 +128,8 @@ export const projects: Project[] = [
       'Run logs.',
       'A structured report.',
     ],
-    onHome: true,
     moreLabel: 'More on the investigation framework',
+    tags: ['Python', 'OSINT', 'Blockchain'],
   },
   {
     slug: 'tantalus',
@@ -114,6 +150,7 @@ export const projects: Project[] = [
     ],
     onHome: true,
     moreLabel: 'More on the Tantalus challenge',
+    tags: ['Prompt injection', 'AI agents'],
   },
 ]
 

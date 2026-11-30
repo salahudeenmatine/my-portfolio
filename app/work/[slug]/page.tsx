@@ -153,7 +153,7 @@ export default async function CaseStudyPage({ params }: Params) {
           key={s.id}
           section={s}
           evidence={evidence}
-          findings={<FindingsList findings={study.findings} linkBase="#finding-" />}
+          findings={study.findings ? <FindingsList findings={study.findings} linkBase="#finding-" /> : null}
         />
       ))}
       <section className="section" aria-labelledby="sources-title">
@@ -161,8 +161,8 @@ export default async function CaseStudyPage({ params }: Params) {
           <Row>
             <h2 id="sources-title">Source material</h2>
             <p>
-              This page is based on the published report, which also includes the full request and proof output for each
-              finding.
+              {study.sourceNote ??
+                'This page is based on the published report, which also includes the full request and proof output for each finding.'}
             </p>
             <ul className="link-list">
               {study.links.map((l) => (

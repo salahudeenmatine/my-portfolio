@@ -3,9 +3,10 @@ import type { Evidence } from '@/content/case-studies/types'
 
 export function EvidenceFigure({ evidence, priority = false }: { evidence: Evidence; priority?: boolean }) {
   const { src, alt, caption, reportFigure, dark, highlights } = evidence
+  const label = `${evidence.figureLabel ?? 'Report figure'} ${reportFigure}`
   return (
     <figure className="evidence">
-      <div className="evidence-scroll" tabIndex={0} role="region" aria-label={`Report figure ${reportFigure}, scrollable`}>
+      <div className="evidence-scroll" tabIndex={0} role="region" aria-label={`${label}, scrollable`}>
         {/* Screenshots are 2x retina captures: never shrink below half their pixel width, so terminal text stays at its original size. */}
         <div
           className={dark ? 'evidence-frame evidence-frame--dark' : 'evidence-frame'}
@@ -23,8 +24,8 @@ export function EvidenceFigure({ evidence, priority = false }: { evidence: Evide
         </div>
       </div>
       <figcaption>
-        <strong>Report figure {reportFigure}.</strong> {caption}{' '}
-        <span className="evidence-key">The outlined lines are the proof.</span>{' '}
+        <strong>{label}.</strong> {caption}{' '}
+        {highlights.length > 0 && <span className="evidence-key">The outlined lines are the proof. </span>}
         <a href={src.src}>Open the full-size screenshot</a>
         <span className="evidence-hint"> Scroll sideways to read long lines.</span>
       </figcaption>

@@ -12,8 +12,10 @@ export type Evidence = {
   src: StaticImageData
   alt: string
   caption: string
-  /** Figure number in the original report. */
+  /** Figure number in the original report or repository. */
   reportFigure: number
+  /** Label before the number. Defaults to "Report figure". */
+  figureLabel?: string
   /** Screenshot has a dark terminal background. */
   dark: boolean
   /** Bands to outline, as percentages of the image height. */
@@ -55,6 +57,8 @@ export type CaseStudy = {
   type: WorkType
   meta: MetaItem[]
   links: { label: string; href: string }[]
-  findings: Finding[]
+  findings?: Finding[]
+  /** Closing note under "Source material". */
+  sourceNote?: string
   sections: Section[]
 }

@@ -9,7 +9,7 @@ import { SmartLink } from '@/components/SmartLink'
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Security assessment, Python tooling, an academic cryptocurrency investigation framework and AI-agent security challenge work by Salahudeen Matine.',
+    'A Microsoft Sentinel investigation and detection lab, a five-finding security assessment, Python tooling and AI-agent security work by Salahudeen Matine.',
   alternates: { canonical: '/work' },
 }
 
@@ -23,8 +23,8 @@ export default function WorkPage() {
               Work
             </h1>
             <p className="lede">
-              A published security assessment, Python tooling, my final-year investigation framework and AI-agent security
-              challenge work.
+              A Sentinel investigation and detection lab, a published security assessment, AI-agent security work and Python
+              tooling. Each piece is labelled with what kind of work it was.
             </p>
             <p>
               My client work at ISECOM is described on the <Link href="/experience#isecom">Experience</Link> page.

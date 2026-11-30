@@ -13,13 +13,6 @@ const sans = localFont({
   display: 'swap',
 })
 
-const serif = localFont({
-  src: './fonts/literata-latin-standard-normal.woff2',
-  variable: '--font-serif',
-  weight: '200 900',
-  display: 'swap',
-})
-
 const mono = localFont({
   src: [
     { path: './fonts/ibm-plex-mono-latin-400-normal.woff2', weight: '400' },
@@ -49,12 +42,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F4F4EF',
+  themeColor: '#0A0F1A',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
