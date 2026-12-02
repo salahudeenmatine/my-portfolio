@@ -5,7 +5,7 @@
 export const site = {
   name: 'Salahudeen Matine',
   url: 'https://salahudeenmatine.vercel.app',
-  role: 'Security analyst: SOC, detection and OSINT',
+  role: 'Cybersecurity graduate: SOC, detection and OSINT',
   location: 'London, UK',
   availability: 'Available now',
   email: 'salahmatine@gmail.com',
@@ -21,7 +21,7 @@ export const site = {
 
   /** Used for the page description, search results and link previews. */
   description:
-    'London-based security analyst: a Microsoft Sentinel investigation and detection lab, client OSINT investigations at ISECOM, and a published five-finding security assessment. First Class BSc Cybersecurity, 2026.',
+    'London-based cybersecurity graduate: a Microsoft Sentinel investigation and detection lab, client OSINT investigations at ISECOM, and a published five-finding security assessment. First Class BSc Cybersecurity, 2026.',
 
   /** Homepage introduction. */
   intro:

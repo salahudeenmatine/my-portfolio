@@ -108,11 +108,11 @@ export const projects: Project[] = [
     slug: 'attack-surface-mapper',
     title: 'Attack Surface Mapper',
     type: 'personal',
-    facts: ['Python', 'Command-line tool', 'Source not public'],
+    facts: ['Python', 'Built with AI, under my direction', 'Source not public'],
     summary:
-      'A Python command-line tool that takes a domain, maps its DNS, subdomains, hosts and open ports, checks HTTP security posture and writes the results to an HTML report.',
+      'A Python command-line tool, built with AI under my direction, that takes a domain, maps its DNS, subdomains, hosts and open ports, checks HTTP security posture and writes the results to an HTML report.',
     description: [
-      'A command-line tool I built in Python to automate first-pass reconnaissance against a domain. It collects the results into an automatically generated HTML report, with a severity rating on each result from a rule set I wrote.',
+      'A command-line tool for first-pass reconnaissance against a domain. AI wrote the Python; I directed it, deciding what the tool should check and how each result should be rated for severity. It collects the results into an automatically generated HTML report.',
     ],
     pointsHeading: 'What it does',
     points: [

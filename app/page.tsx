@@ -16,7 +16,6 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   email: `mailto:${site.email}`,
-  jobTitle: 'Security analyst',
   address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: site.degree.institution },
   hasCredential: {
@@ -85,7 +84,7 @@ export default function Home() {
                     </h1>
                     <div className="hero-about intro-anim" style={delay(13)}>
                       <p className="hero-about-main">
-                        {site.name}. Security analyst in London: SOC, detection and OSINT.
+                        {site.name}. Cybersecurity graduate in London, looking for SOC and security analyst roles.
                       </p>
                       <p className="hero-about-sub">
                         {site.degree.result}, {site.degree.title}, 2026. Client OSINT investigations at ISECOM, 2024–26.

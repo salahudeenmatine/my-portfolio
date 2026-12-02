@@ -78,7 +78,7 @@ export const toolsUsed: { tools: string; where: string }[] = [
   { tools: 'SpiderFoot, Shodan, WHOIS, DNS tools, LOLArchiver', where: 'ISECOM client investigations' },
   { tools: 'Burp Suite Proxy', where: 'ISECOM, supervised web application testing' },
   { tools: 'AI-assisted source code review (Go, C, Rust, Python), curl', where: '[Snapstore assessment](/work/snapstore)' },
-  { tools: 'Python', where: '[Attack Surface Mapper](/work#attack-surface-mapper) and my [final-year framework](/work#crypto-framework)' },
+  { tools: 'Python', where: '[Attack Surface Mapper](/work#attack-surface-mapper) (AI-written, under my direction) and my [final-year framework](/work#crypto-framework)' },
   { tools: 'Nmap, Nikto, Hydra', where: 'University labs' },
   { tools: 'TCP/IP, subnetting, virtual machines', where: 'University labs' },
 ]

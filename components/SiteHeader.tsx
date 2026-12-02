@@ -9,7 +9,7 @@ export function SiteHeader() {
       <div className="site-header-inner">
         <Link href="/" className="wordmark">
           <span className="wordmark-name">{site.name}</span>
-          <span className="wordmark-role">Security analyst</span>
+          <span className="wordmark-role">Cybersecurity graduate</span>
         </Link>
         <nav aria-label="Main" className="nav-pill">
           <NavLinks />

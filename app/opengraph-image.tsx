@@ -35,7 +35,7 @@ export default async function OpenGraphImage() {
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{site.name}</div>
             <div style={{ fontSize: 34, fontWeight: 600, color: '#9A9A9A', marginTop: 24, lineHeight: 1.3 }}>
-              Security analyst: SOC, detection and OSINT
+              Cybersecurity graduate: SOC, detection and OSINT
             </div>
             <div style={{ fontSize: 34, fontWeight: 600, color: '#9A9A9A', lineHeight: 1.3 }}>
               First Class BSc Cybersecurity, 2026
