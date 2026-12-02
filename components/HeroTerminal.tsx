@@ -50,9 +50,29 @@ export function HeroTerminal() {
   const [shown, setShown] = useState<{ n: number; chars: number }>({ n: 0, chars: 0 })
   const [done, setDone] = useState(false)
   const [run, setRun] = useState(0)
+  const [inView, setInView] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const root = useRef<HTMLElement>(null)
+
+  // Start the replay the first time the terminal is scrolled into view.
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
+    if (!inView) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
       timer.current = setTimeout(() => {
@@ -65,7 +85,7 @@ export function HeroTerminal() {
     }
     // Progress is computed from elapsed time, so throttled timers jump ahead
     // instead of slowing the replay down.
-    const start = performance.now() + (run === 0 ? 700 : 150)
+    const start = performance.now() + (run === 0 ? 500 : 150)
     const tick = () => {
       const state = at(performance.now() - start)
       setShown(state)
@@ -79,10 +99,10 @@ export function HeroTerminal() {
     return () => {
       if (timer.current) clearTimeout(timer.current)
     }
-  }, [run])
+  }, [run, inView])
 
   return (
-    <figure className="term" aria-label="Animated replay of the KQL query from my Sentinel investigation, ending with Incident 1 at High severity.">
+    <figure ref={root} className="term" aria-label="Animated replay of the KQL query from my Sentinel investigation, ending with Incident 1 at High severity.">
       <div className="term-bar">
         <span className="term-dots" aria-hidden="true">
           <i />

@@ -1188,18 +1188,108 @@ h2 em,
   letter-spacing: -0.02em;
 }
 
-.hero-split {
+/* Copy on the left, portrait on the right; on phones the portrait is a
+   small frame above the status line. */
+.hero-grid {
   display: grid;
-  gap: 2rem;
-  margin-top: clamp(2rem, 5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr) 5.5rem;
+  grid-template-areas: "photo ." "copy copy";
+  gap: 1.25rem;
 }
 
-@media (min-width: 62rem) {
-  .hero-split {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: end;
-    gap: 3.5rem;
+.hero-copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.hero-portrait {
+  grid-area: photo;
+  position: relative;
+  margin: 0;
+  width: 5.5rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 24px 60px -20px rgb(0 0 0 / 0.9);
+  animation: portrait-in 1100ms var(--ease-out) 350ms both;
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.03);
+  animation: portrait-zoom 1600ms var(--ease-out) 350ms both;
+  transition: filter 400ms ease;
+}
+
+/* Soft top light, matching the window. */
+.hero-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 35%, rgb(0 0 0 / 0.25));
+  pointer-events: none;
+}
+
+@media (min-width: 52rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 22vw, 19rem);
+    grid-template-areas: "copy photo";
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
   }
+
+  .hero-portrait {
+    width: 100%;
+    border-radius: 1rem;
+    rotate: 2deg;
+    transition: rotate 500ms var(--ease-out);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 0.8rem + 4.6vw, 4.9rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-portrait:hover {
+    rotate: 0deg;
+  }
+
+  .hero-portrait:hover img {
+    filter: none;
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0 round 1rem);
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 1rem);
+    transform: none;
+  }
+}
+
+@keyframes portrait-zoom {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-about {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  max-width: 34rem;
 }
 
 .hero-about-main {
@@ -1489,6 +1579,42 @@ h2 em,
   background: #fff;
   box-shadow: 0 -10px 60px rgb(0 0 0 / 0.5);
   transition: transform 500ms var(--ease-out);
+}
+
+/* Sentinel: the query replay beside the incident it raised (wide screens only). */
+.panel-extra {
+  display: none;
+}
+
+@media (min-width: 62rem) {
+  /* The terminal sets the height so its alert line is never cut off;
+     the screenshot is cropped to match. */
+  .panel-stage--split {
+    align-items: stretch;
+    max-height: none;
+    gap: 1.5rem;
+    padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .panel-stage--split .panel-window {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    align-self: stretch;
+  }
+
+  .panel-extra {
+    position: relative;
+    z-index: 4;
+    display: block;
+    flex: 0 0 27rem;
+    align-self: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .panel-extra .term {
+    border-radius: 0.6rem;
+  }
 }
 
 .panel-window-bar {
@@ -1940,6 +2066,19 @@ h2 em,
   }
 }
 
+.motion .panel[data-reveal] .panel-extra {
+  transform: translateY(90px);
+  opacity: 0;
+  transition:
+    transform 1000ms var(--ease-out) 120ms,
+    opacity 700ms ease 120ms;
+}
+
+.motion .panel[data-reveal].is-visible .panel-extra {
+  transform: none;
+  opacity: 1;
+}
+
 /* Case studies: proof outlines draw on as the figure arrives. */
 .motion .evidence[data-reveal] .evidence-mark {
   clip-path: inset(0 100% 0 0);
@@ -1981,6 +2120,7 @@ h2 em,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-portrait,
   .window--hero,
   .intro-anim,
   .hero-title .word,
@@ -1988,6 +2128,7 @@ h2 em,
     animation: fade 400ms ease both !important;
   }
 
+  .hero-portrait img,
   .status-dot,
   .term-caret--idle,
   .hero-down .arrow--down {

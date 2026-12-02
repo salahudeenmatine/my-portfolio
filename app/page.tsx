@@ -1,4 +1,6 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import portrait from '@/content/profile/portrait.jpg'
 import { Fragment, type CSSProperties } from 'react'
 import { site } from '@/content/site'
 import { isecom, bigBus } from '@/content/experience'
@@ -61,44 +63,51 @@ export default function Home() {
                 </span>
               </div>
               <div className="hero-body">
-                <p className="hero-status intro-anim" style={delay(0)}>
-                  <span className="status-dot" aria-hidden="true" />
-                  {site.availability} · {site.location}
-                </p>
-                <h1 id="intro-title" className="hero-title">
-                  {headline.map((w, i) => (
-                    <Fragment key={i}>
-                      <span className="word" style={delay(i + 1)}>
-                        {w}
-                      </span>{' '}
-                    </Fragment>
-                  ))}
-                  <em className="word hero-serif" style={delay(headline.length + 2)}>
-                    evidence
-                  </em>{' '}
-                  <span className="word" style={delay(headline.length + 3)}>
-                    proves.
-                  </span>
-                </h1>
-
-                <div className="hero-split">
-                  <div className="hero-about intro-anim" style={delay(13)}>
-                    <p className="hero-about-main">
-                      {site.name}. Security analyst in London: SOC, detection and OSINT.
+                <div className="hero-grid">
+                  <div className="hero-copy">
+                    <p className="hero-status intro-anim" style={delay(0)}>
+                      <span className="status-dot" aria-hidden="true" />
+                      {site.availability} · {site.location}
                     </p>
-                    <p className="hero-about-sub">
-                      {site.degree.result}, {site.degree.title}, 2026. Client OSINT investigations at ISECOM, 2024–26.
-                    </p>
-                    <div className="actions">
-                      <Link className="button" href="/work/sentinel">
-                        See the Sentinel investigation <Arrow />
-                      </Link>
-                      <CvAction className="button button--ghost" />
+                    <h1 id="intro-title" className="hero-title">
+                      {headline.map((w, i) => (
+                        <Fragment key={i}>
+                          <span className="word" style={delay(i + 1)}>
+                            {w}
+                          </span>{' '}
+                        </Fragment>
+                      ))}
+                      <em className="word hero-serif" style={delay(headline.length + 2)}>
+                        evidence
+                      </em>{' '}
+                      <span className="word" style={delay(headline.length + 3)}>
+                        proves.
+                      </span>
+                    </h1>
+                    <div className="hero-about intro-anim" style={delay(13)}>
+                      <p className="hero-about-main">
+                        {site.name}. Security analyst in London: SOC, detection and OSINT.
+                      </p>
+                      <p className="hero-about-sub">
+                        {site.degree.result}, {site.degree.title}, 2026. Client OSINT investigations at ISECOM, 2024–26.
+                      </p>
+                      <div className="actions">
+                        <Link className="button" href="/work/sentinel">
+                          See the Sentinel investigation <Arrow />
+                        </Link>
+                        <CvAction className="button button--ghost" />
+                      </div>
                     </div>
                   </div>
-                  <div className="hero-term intro-anim" style={delay(15)}>
-                    <HeroTerminal />
-                  </div>
+                  <figure className="hero-portrait">
+                    <Image
+                      src={portrait}
+                      alt={`${site.name}, in a dark suit and tie`}
+                      sizes="(min-width: 62rem) 20rem, 6rem"
+                      placeholder="blur"
+                      priority
+                    />
+                  </figure>
                 </div>
 
                 <a className="hero-down" href="#work" aria-label="Skip to selected work">
@@ -134,8 +143,8 @@ export default function Home() {
             </Link>
           </div>
           <div className="panels">
-            {featured.map((p, i) => (
-              <ProjectCard key={p.slug} project={p} priority={i === 0} />
+            {featured.map((p) => (
+              <ProjectCard key={p.slug} project={p} extra={p.slug === 'sentinel' ? <HeroTerminal /> : undefined} />
             ))}
           </div>
           <div className="panels panels--grid">

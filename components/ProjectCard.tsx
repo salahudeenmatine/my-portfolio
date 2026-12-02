@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '@/content/projects'
 import { workTypes } from '@/content/work-types'
 import { Arrow } from './Arrow'
@@ -13,12 +13,15 @@ export function ProjectCard({
   project,
   priority = false,
   compact = false,
+  extra,
   style,
 }: {
   project: Project
   priority?: boolean
   /** Text-only panel for the smaller grid. */
   compact?: boolean
+  /** Shown beside the screenshot on wide screens (the Sentinel query replay). */
+  extra?: ReactNode
   style?: CSSProperties
 }) {
   const href = project.caseStudy ? `/work/${project.slug}` : `/work#${project.slug}`
@@ -44,7 +47,8 @@ export function ProjectCard({
         </div>
 
         {shot && project.image && (
-          <div className="panel-stage">
+          <div className={extra ? 'panel-stage panel-stage--split' : 'panel-stage'}>
+            {extra && <div className="panel-extra">{extra}</div>}
             <div className="panel-window">
               <div className="panel-window-bar" aria-hidden="true">
                 <span className="dots">
