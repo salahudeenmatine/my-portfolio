@@ -103,7 +103,8 @@ export default function Home() {
                     <Image
                       src={portrait}
                       alt={`${site.name}, in a dark suit and tie`}
-                      sizes="(min-width: 62rem) 20rem, 6rem"
+                      sizes="(min-width: 52rem) 20rem, 6rem"
+                      quality={90}
                       placeholder="blur"
                       priority
                     />

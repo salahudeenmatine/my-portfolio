@@ -21,7 +21,7 @@ export default function ExperiencePage() {
         <div className="wrap">
           <Row
             className="row--portrait"
-            margin={<Image src={portrait} alt="Salahudeen Matine" className="portrait" sizes="16rem" priority />}
+            margin={<Image src={portrait} alt="Salahudeen Matine" className="portrait" sizes="16rem" quality={90} priority />}
           >
             <h1 id="experience-title" className="page-title">
               Experience

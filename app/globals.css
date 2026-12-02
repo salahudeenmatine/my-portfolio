@@ -1220,7 +1220,7 @@ h2 em,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.85) contrast(1.03);
+  filter: saturate(0.92);
   animation: portrait-zoom 1600ms var(--ease-out) 350ms both;
   transition: filter 400ms ease;
 }
@@ -1246,8 +1246,6 @@ h2 em,
   .hero-portrait {
     width: 100%;
     border-radius: 1rem;
-    rotate: 2deg;
-    transition: rotate 500ms var(--ease-out);
   }
 
   .hero-title {
@@ -1256,10 +1254,6 @@ h2 em,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-portrait:hover {
-    rotate: 0deg;
-  }
-
   .hero-portrait:hover img {
     filter: none;
   }
@@ -1280,7 +1274,7 @@ h2 em,
 
 @keyframes portrait-zoom {
   from {
-    transform: scale(1.15);
+    transform: scale(1.06);
   }
   to {
     transform: none;
