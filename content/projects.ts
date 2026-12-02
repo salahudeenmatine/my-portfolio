@@ -30,6 +30,8 @@ export type Project = {
   /** Large card with a screenshot on the homepage. */
   featured?: boolean
   image?: { src: StaticImageData; alt: string; /** Shown in the frame's title bar. */ label?: string }
+  /** A second link on the homepage panel, to the most useful evidence. */
+  panelLink?: ProjectLink
   /** Colour of the light behind the homepage screenshot. */
   tone?: string
   /** Short skill tags for cards. */
@@ -64,6 +66,10 @@ export const projects: Project[] = [
       label: 'Microsoft Sentinel · Incidents',
     },
     tone: '#2563eb',
+    panelLink: {
+      label: 'Read my Tier 1 triage note',
+      href: 'https://github.com/salahudeenmatine/microsoft-sentinel-soc-investigation/blob/main/report/tier1-triage-note.md',
+    },
     tags: ['Microsoft Sentinel', 'KQL', 'Detection engineering', 'Incident triage'],
   },
   {
@@ -74,7 +80,7 @@ export const projects: Project[] = [
     summary:
       'An authorised local assessment of a deliberately vulnerable service written in Go, C, Rust and Python. I reviewed the source with AI assistance and reproduced five findings against the running service.',
     description: [
-      'A full security assessment of snapstore (r2c-mock-polyglot), a deliberately vulnerable practice service, run locally. Five findings: server-side request forgery, a stack buffer overflow, path traversal, SQL injection and untrusted PATH resolution. Each one is written up with the vulnerable code, the exact request, the proof output and a fix.',
+      'A security assessment of snapstore (r2c-mock-polyglot), a deliberately vulnerable practice service, run locally. Five findings: server-side request forgery, a stack buffer overflow, path traversal, SQL injection and untrusted PATH resolution. Each one is written up with the vulnerable code, the exact request, the proof output and a fix.',
     ],
     limits: [
       'The buffer overflow is proven as a remote crash of the helper process. Code execution was not demonstrated.',

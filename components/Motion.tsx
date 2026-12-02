@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
  *   Content is visible by default; the hidden start state only applies once
  *   `html.motion` is set here, so nothing disappears without JavaScript, and
  *   it is never set under prefers-reduced-motion.
- * - Sets --mx/--my on cards for the pointer glow (fine pointers only).
+ * - Sets --mx/--my on project panels for the pointer glow (fine pointers only).
  */
 export function Motion() {
   const pathname = usePathname()
@@ -35,7 +35,7 @@ export function Motion() {
     let onMove: ((e: PointerEvent) => void) | undefined
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       onMove = (e: PointerEvent) => {
-        const card = (e.target as Element | null)?.closest?.<HTMLElement>('.card, .exp-card')
+        const card = (e.target as Element | null)?.closest?.('.panel')?.querySelector<HTMLElement>('.panel-inner')
         if (!card) return
         const r = card.getBoundingClientRect()
         card.style.setProperty('--mx', `${e.clientX - r.left}px`)

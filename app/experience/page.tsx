@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import Image from 'next/image'
 import portrait from '@/content/profile/portrait.jpg'
 import { isecom, bigBus, education, languages, toolsUsed } from '@/content/experience'
@@ -7,12 +8,12 @@ import { Flow } from '@/components/Flow'
 import { WorkTypes, Facts, MarginNote } from '@/components/Margin'
 import { Inline } from '@/components/Inline'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Experience',
   description:
     'OSINT investigations for ISECOM clients, supervised web application testing, education and languages. Salahudeen Matine, cybersecurity graduate.',
-  alternates: { canonical: '/experience' },
-}
+  path: '/experience',
+})
 
 export default function ExperiencePage() {
   return (

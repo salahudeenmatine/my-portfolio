@@ -17,6 +17,7 @@ const SCRIPT: Line[] = [
   { kind: 'hit', text: '10:46:55  user.mfa.factor.deactivate' },
   { kind: 'hit', text: '10:47:25  user.mfa.factor.reset_all' },
   { kind: 'hit', text: '10:47:55  user.mfa.factor.update' },
+  { kind: 'dim', text: 'Separate scheduled analytics rule raised:' },
   { kind: 'alert', text: 'ALERT  Incident #1 · High · 5 actions / 5 types in 3m' },
 ]
 
@@ -102,7 +103,7 @@ export function HeroTerminal() {
   }, [run, inView])
 
   return (
-    <figure ref={root} className="term" aria-label="Animated replay of the KQL query from my Sentinel investigation, ending with Incident 1 at High severity.">
+    <figure ref={root} className="term" aria-label="Animated replay of a KQL investigation query from my Sentinel lab, followed by Incident 1 at High severity, raised by a separate scheduled rule.">
       <div className="term-bar">
         <span className="term-dots" aria-hidden="true">
           <i />

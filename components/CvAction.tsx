@@ -6,7 +6,7 @@ export function CvAction({ className = 'text-link' }: { className?: string }) {
   const cv = primaryCv()
   if (cv) {
     return (
-      <a className={className} href={cv.href}>
+      <a className={className} href={cv.href} download="Salahudeen-Matine-CV.pdf">
         Download CV (PDF, {cv.sizeKb} KB)
       </a>
     )

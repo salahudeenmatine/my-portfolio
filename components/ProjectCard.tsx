@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import type { Project } from '@/content/projects'
 import { workTypes } from '@/content/work-types'
-import { Arrow } from './Arrow'
+import { Arrow, ArrowOut } from './Arrow'
 
 /**
  * A project panel. Featured projects show their screenshot in a window frame
@@ -44,6 +44,11 @@ export function ProjectCard({
             </span>{' '}
             — {project.summary}
           </p>
+          {project.panelLink && (
+            <a className="panel-link" href={project.panelLink.href}>
+              {project.panelLink.label} <ArrowOut />
+            </a>
+          )}
         </div>
 
         {shot && project.image && (

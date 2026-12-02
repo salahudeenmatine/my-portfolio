@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import Link from 'next/link'
 import { projects, labExposure } from '@/content/projects'
 import { Row } from '@/components/Row'
@@ -6,12 +7,12 @@ import { WorkTypes, Facts, MarginNote } from '@/components/Margin'
 import { Inline } from '@/components/Inline'
 import { SmartLink } from '@/components/SmartLink'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Work',
   description:
     'A Microsoft Sentinel investigation and detection lab, a five-finding security assessment, Python tooling and AI-agent security work by Salahudeen Matine.',
-  alternates: { canonical: '/work' },
-}
+  path: '/work',
+})
 
 export default function WorkPage() {
   return (

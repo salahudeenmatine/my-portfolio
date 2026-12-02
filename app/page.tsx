@@ -9,7 +9,6 @@ import { ProjectCard } from '@/components/ProjectCard'
 import { CvAction } from '@/components/CvAction'
 import { HeroTerminal } from '@/components/HeroTerminal'
 import { Arrow, ArrowDown } from '@/components/Arrow'
-import { CountUp } from '@/components/CountUp'
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -31,15 +30,15 @@ const personJsonLd = {
 
 /** Each number links to where it is proven. */
 const proof = [
-  { value: '#1', label: 'Sentinel incident raised by my own KQL rule, then triaged', href: '/work/sentinel' },
-  { value: '5/5', label: 'sensitive actions caught once the rule used a rolling window', href: '/work/sentinel#detection' },
+  { value: '#1', label: 'Simulated Sentinel incident investigated, triaged and closed', href: '/work/sentinel' },
+  { value: '5/5', label: 'related lab events caught once the rule was rebuilt as a rolling window', href: '/work/sentinel#detection' },
   { value: '5', label: 'vulnerabilities reproduced in a Go, C, Rust and Python service', href: '/work/snapstore' },
   { value: '2024–26', label: 'client OSINT investigations at ISECOM', href: '/experience#isecom' },
 ]
 
 const headline = ['I', 'investigate', 'security', 'activity', 'and', 'write', 'up', 'what', 'the']
 
-const delay = (i: number) => ({ '--d': `${i * 60}ms` }) as CSSProperties
+const delay = (i: number) => ({ '--d': `${i * 40}ms` }) as CSSProperties
 /** Sibling stagger for scroll reveals: 80ms apart, capped. */
 const stagger = (i: number) => ({ '--d': `${Math.min(i, 5) * 80}ms` }) as CSSProperties
 
@@ -123,7 +122,7 @@ export default function Home() {
               <li key={p.value} data-reveal style={stagger(i)}>
                 <Link href={p.href} className="proof-item">
                   <span className="proof-value">
-                    <CountUp value={p.value} />
+                    {p.value}
                   </span>
                   <span className="proof-label">{p.label}</span>
                 </Link>
@@ -160,7 +159,7 @@ export default function Home() {
         <div className="wrap">
           <div className="home-head" data-reveal>
             <h2 id="experience-title">
-              Where I’ve done this <em>for real</em>
+              Experience and <em>education</em>
             </h2>
             <Link className="text-link" href="/experience">
               Experience and education <Arrow />

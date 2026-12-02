@@ -77,7 +77,7 @@ export const toolsUsed: { tools: string; where: string }[] = [
   { tools: 'Microsoft Sentinel, KQL, Log Analytics, Entra ID, Logs Ingestion API', where: '[Sentinel investigation lab](/work/sentinel)' },
   { tools: 'SpiderFoot, Shodan, WHOIS, DNS tools, LOLArchiver', where: 'ISECOM client investigations' },
   { tools: 'Burp Suite Proxy', where: 'ISECOM, supervised web application testing' },
-  { tools: 'Source code review (Go, C, Rust, Python), curl', where: '[Snapstore assessment](/work/snapstore)' },
+  { tools: 'AI-assisted source code review (Go, C, Rust, Python), curl', where: '[Snapstore assessment](/work/snapstore)' },
   { tools: 'Python', where: '[Attack Surface Mapper](/work#attack-surface-mapper) and my [final-year framework](/work#crypto-framework)' },
   { tools: 'Nmap, Nikto, Hydra', where: 'University labs' },
   { tools: 'TCP/IP, subnetting, virtual machines', where: 'University labs' },

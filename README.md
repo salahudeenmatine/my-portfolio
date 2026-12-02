@@ -27,7 +27,7 @@ Content strings support `inline code` and `[link text](/path)`.
 
 ## Replacing a CV
 
-1. Export the PDF **without your phone number or other personal details**.
+1. Export the PDF. Everything in it is public, including the phone number on the current main CV.
 2. Save it over the matching file in `public/cv/`:
    - `salahudeen-matine-cv.pdf`: main CV (homepage, footer and `/cv`)
    - `salahudeen-matine-cv-osint.pdf`: investigations version (optional, `/cv` only)

@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/meta'
 import Link from 'next/link'
 import { site } from '@/content/site'
 import { availableCvs } from '@/lib/cv'
 import { Row } from '@/components/Row'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'CV',
-  description: 'Download the CV of Salahudeen Matine, cybersecurity graduate based in London.',
-  alternates: { canonical: '/cv' },
-}
+  description:
+    'Download the CV of Salahudeen Matine, cybersecurity graduate based in London.',
+  path: '/cv',
+})
 
 export default function CvPage() {
   const cvs = availableCvs()
@@ -26,7 +28,7 @@ export default function CvPage() {
             <>
               <p className="lede">My current CV, covering my experience, projects and education.</p>
               <div className="actions">
-                <a className="button" href={primary.href}>
+                <a className="button" href={primary.href} download="Salahudeen-Matine-CV.pdf">
                   Download CV (PDF, {primary.sizeKb} KB)
                 </a>
               </div>
