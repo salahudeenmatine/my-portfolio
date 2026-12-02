@@ -25,8 +25,8 @@ export default async function OpenGraphImage() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          background: '#0A0F1A',
-          color: '#E7ECF3',
+          background: '#0D0D0D',
+          color: '#F2F2F2',
           fontFamily: 'Schibsted',
           padding: '72px 72px 64px',
         }}
@@ -34,17 +34,17 @@ export default async function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 760 }}>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{site.name}</div>
-            <div style={{ fontSize: 34, fontWeight: 600, color: '#9AA6B8', marginTop: 24, lineHeight: 1.3 }}>
+            <div style={{ fontSize: 34, fontWeight: 600, color: '#9A9A9A', marginTop: 24, lineHeight: 1.3 }}>
               Security analyst: SOC, detection and OSINT
             </div>
-            <div style={{ fontSize: 34, fontWeight: 600, color: '#9AA6B8', lineHeight: 1.3 }}>
+            <div style={{ fontSize: 34, fontWeight: 600, color: '#9A9A9A', lineHeight: 1.3 }}>
               First Class BSc Cybersecurity, 2026
             </div>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', borderTop: '2px solid #5EEAD4', paddingTop: 22 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', borderTop: '2px solid #262626', paddingTop: 22 }}>
             {work.map((w) => (
-              <div key={w} style={{ display: 'flex', alignItems: 'center', fontSize: 28, fontWeight: 600, color: '#5EEAD4', marginTop: 6 }}>
-                <div style={{ width: 14, height: 14, background: '#5EEAD4', marginRight: 16 }} />
+              <div key={w} style={{ display: 'flex', alignItems: 'center', fontSize: 28, fontWeight: 600, color: '#F2F2F2', marginTop: 6 }}>
+                <div style={{ width: 14, height: 14, background: '#F5B544', marginRight: 16 }} />
                 {w}
               </div>
             ))}
@@ -55,12 +55,12 @@ export default async function OpenGraphImage() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
-            borderLeft: '2px solid #223047',
+            borderLeft: '2px solid #262626',
             marginLeft: 64,
             paddingLeft: 32,
             fontFamily: 'Plex Mono',
             fontSize: 22,
-            color: '#9AA6B8',
+            color: '#9A9A9A',
             lineHeight: 1.5,
           }}
         >

@@ -29,7 +29,9 @@ export type Project = {
   moreLabel?: string
   /** Large card with a screenshot on the homepage. */
   featured?: boolean
-  image?: { src: StaticImageData; alt: string }
+  image?: { src: StaticImageData; alt: string; /** Shown in the frame's title bar. */ label?: string }
+  /** Colour of the light behind the homepage screenshot. */
+  tone?: string
   /** Short skill tags for cards. */
   tags?: string[]
 }
@@ -56,7 +58,12 @@ export const projects: Project[] = [
     ],
     caseStudy: true,
     featured: true,
-    image: { src: sentinelCard, alt: 'Microsoft Sentinel Incident 1, Suspicious Okta Privileged Activity, High severity, with the account and IP entity graph.' },
+    image: {
+      src: sentinelCard,
+      alt: 'Microsoft Sentinel Incident 1, Suspicious Okta Privileged Activity, High severity, with the account and IP entity graph.',
+      label: 'Microsoft Sentinel · Incidents',
+    },
+    tone: '#2563eb',
     tags: ['Microsoft Sentinel', 'KQL', 'Detection engineering', 'Incident triage'],
   },
   {
@@ -83,7 +90,12 @@ export const projects: Project[] = [
     ],
     caseStudy: true,
     featured: true,
-    image: { src: snapstoreCard, alt: 'Terminal: a path traversal request to /jobs returns the contents of /etc/passwd.' },
+    image: {
+      src: snapstoreCard,
+      alt: 'Terminal: a path traversal request to /jobs returns the contents of /etc/passwd.',
+      label: 'Terminal · path traversal',
+    },
+    tone: '#ea580c',
     tags: ['Code review', 'SSRF', 'SQL injection', 'Memory safety'],
   },
   {

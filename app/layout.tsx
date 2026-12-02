@@ -14,6 +14,15 @@ const sans = localFont({
   display: 'swap',
 })
 
+// Italic serif for the one accent word in headings.
+const serif = localFont({
+  src: './fonts/instrument-serif-latin-400-italic.woff2',
+  variable: '--font-serif',
+  weight: '400',
+  style: 'italic',
+  display: 'swap',
+})
+
 const mono = localFont({
   src: [
     { path: './fonts/ibm-plex-mono-latin-400-normal.woff2', weight: '400' },
@@ -43,12 +52,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0A0F1A',
+  themeColor: '#0D0D0D',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
