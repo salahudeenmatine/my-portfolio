@@ -1,4 +1,7 @@
+import type { StaticImageData } from 'next/image'
 import type { WorkType } from './work-types'
+import sentinelCard from './work/sentinel/fig-incident.png'
+import snapstoreCard from './work/snapstore/fig-traversal.png'
 
 export type ProjectLink = { label: string; href: string }
 
@@ -24,9 +27,51 @@ export type Project = {
   onHome?: boolean
   /** Link text used on the homepage, e.g. "More on the Attack Surface Mapper". */
   moreLabel?: string
+  /** Large card with a screenshot on the homepage. */
+  featured?: boolean
+  image?: { src: StaticImageData; alt: string; /** Shown in the frame's title bar. */ label?: string }
+  /** A second link on the homepage panel, to the most useful evidence. */
+  panelLink?: ProjectLink
+  /** Colour of the light behind the homepage screenshot. */
+  tone?: string
+  /** Short skill tags for cards. */
+  tags?: string[]
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'sentinel',
+    title: 'Microsoft Sentinel SOC investigation',
+    type: 'lab',
+    facts: ['November 2026', 'Simulated Okta logs', 'Public repository'],
+    summary:
+      'Ingested simulated Okta logs into Sentinel, traced an admin account that granted itself super-admin and tampered with other users’ MFA in three minutes, then built a KQL rule that raised Incident #1 and triaged it.',
+    description: [
+      'An end-to-end SOC lab in Microsoft Sentinel using Microsoft’s own training data, not a live attack. I built the ingestion pipeline (Logs Ingestion API, DCE, DCR and a least-privilege Entra app), investigated the logs in KQL, wrote a detection rule and triaged the incident it generated.',
+      'The fixed five-minute `bin()` version of the rule missed one of the five actions, so I rebuilt it as a rolling window and checked it against five positive and negative test cases.',
+    ],
+    limits: [
+      '36 simulated events: enough to prove the rule fires, far too few to measure a false-positive rate.',
+      'AI-guided: I wrote the investigation queries and made the triage calls; the rolling-window rule and much of the write-up were developed with AI help.',
+    ],
+    links: [
+      { label: 'Read the case study', href: '/work/sentinel' },
+      { label: 'View the repository', href: 'https://github.com/salahudeenmatine/microsoft-sentinel-soc-investigation' },
+    ],
+    caseStudy: true,
+    featured: true,
+    image: {
+      src: sentinelCard,
+      alt: 'Microsoft Sentinel Incident 1, Suspicious Okta Privileged Activity, High severity, with the account and IP entity graph.',
+      label: 'Microsoft Sentinel · Incidents',
+    },
+    tone: '#2563eb',
+    panelLink: {
+      label: 'Read my Tier 1 triage note',
+      href: 'https://github.com/salahudeenmatine/microsoft-sentinel-soc-investigation/blob/main/report/tier1-triage-note.md',
+    },
+    tags: ['Microsoft Sentinel', 'KQL', 'Detection engineering', 'Incident triage'],
+  },
   {
     slug: 'snapstore',
     title: 'Snapstore security assessment',
@@ -35,7 +80,7 @@ export const projects: Project[] = [
     summary:
       'An authorised local assessment of a deliberately vulnerable service written in Go, C, Rust and Python. I reviewed the source with AI assistance and reproduced five findings against the running service.',
     description: [
-      'A full security assessment of snapstore (r2c-mock-polyglot), a deliberately vulnerable practice service, run locally. Five findings: server-side request forgery, a stack buffer overflow, path traversal, SQL injection and untrusted PATH resolution. Each one is written up with the vulnerable code, the exact request, the proof output and a fix.',
+      'A security assessment of snapstore (r2c-mock-polyglot), a deliberately vulnerable practice service, run locally. Five findings: server-side request forgery, a stack buffer overflow, path traversal, SQL injection and untrusted PATH resolution. Each one is written up with the vulnerable code, the exact request, the proof output and a fix.',
     ],
     limits: [
       'The buffer overflow is proven as a remote crash of the helper process. Code execution was not demonstrated.',
@@ -50,16 +95,24 @@ export const projects: Project[] = [
       { label: 'View the repository', href: 'https://github.com/salahudeenmatine/snapstore-security-assessment' },
     ],
     caseStudy: true,
+    featured: true,
+    image: {
+      src: snapstoreCard,
+      alt: 'Terminal: a path traversal request to /jobs returns the contents of /etc/passwd.',
+      label: 'Terminal · path traversal',
+    },
+    tone: '#ea580c',
+    tags: ['Code review', 'SSRF', 'SQL injection', 'Memory safety'],
   },
   {
     slug: 'attack-surface-mapper',
     title: 'Attack Surface Mapper',
     type: 'personal',
-    facts: ['Python', 'Command-line tool', 'Source not public'],
+    facts: ['Python', 'Built with AI, under my direction', 'Source not public'],
     summary:
-      'A Python command-line tool that takes a domain, maps its DNS, subdomains, hosts and open ports, checks HTTP security posture and writes the results to an HTML report.',
+      'A Python command-line tool, built with AI under my direction, that takes a domain, maps its DNS, subdomains, hosts and open ports, checks HTTP security posture and writes the results to an HTML report.',
     description: [
-      'A command-line tool I built in Python to automate first-pass reconnaissance against a domain. It collects the results into an automatically generated HTML report, with a severity rating on each result from a rule set I wrote.',
+      'A command-line tool for first-pass reconnaissance against a domain. AI wrote the Python; I directed it, deciding what the tool should check and how each result should be rated for severity. It collects the results into an automatically generated HTML report.',
     ],
     pointsHeading: 'What it does',
     points: [
@@ -71,6 +124,7 @@ export const projects: Project[] = [
     ],
     onHome: true,
     moreLabel: 'More on the Attack Surface Mapper',
+    tags: ['Python', 'Recon', 'DNS'],
   },
   {
     slug: 'crypto-framework',
@@ -92,8 +146,8 @@ export const projects: Project[] = [
       'Run logs.',
       'A structured report.',
     ],
-    onHome: true,
     moreLabel: 'More on the investigation framework',
+    tags: ['Python', 'OSINT', 'Blockchain'],
   },
   {
     slug: 'tantalus',
@@ -114,6 +168,7 @@ export const projects: Project[] = [
     ],
     onHome: true,
     moreLabel: 'More on the Tantalus challenge',
+    tags: ['Prompt injection', 'AI agents'],
   },
 ]
 

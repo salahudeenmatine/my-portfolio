@@ -1,15 +1,14 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import portrait from '@/content/profile/portrait.jpg'
+import { Fragment, type CSSProperties } from 'react'
 import { site } from '@/content/site'
-import { isecom, bigBus, homeBackground } from '@/content/experience'
-import { projects, getProject } from '@/content/projects'
-import { snapstore, evidence } from '@/content/case-studies/snapstore'
-import { Row } from '@/components/Row'
-import { Flow } from '@/components/Flow'
-import { WorkTypes, Facts, MarginNote } from '@/components/Margin'
-import { FindingsList } from '@/components/FindingsList'
-import { EvidenceFigure } from '@/components/EvidenceFigure'
+import { isecom, bigBus } from '@/content/experience'
+import { projects } from '@/content/projects'
+import { ProjectCard } from '@/components/ProjectCard'
 import { CvAction } from '@/components/CvAction'
-import { SmartLink } from '@/components/SmartLink'
+import { HeroTerminal } from '@/components/HeroTerminal'
+import { Arrow, ArrowDown } from '@/components/Arrow'
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -28,187 +27,199 @@ const personJsonLd = {
   sameAs: [site.linkedin, site.github],
 }
 
+/** Each number links to where it is proven. */
+const proof = [
+  { value: '#1', label: 'Simulated Sentinel incident investigated, triaged and closed', href: '/work/sentinel' },
+  { value: '5/5', label: 'related lab events caught once the rule was rebuilt as a rolling window', href: '/work/sentinel#detection' },
+  { value: '5', label: 'vulnerabilities reproduced in a Go, C, Rust and Python service', href: '/work/snapstore' },
+  { value: '2024–26', label: 'client OSINT investigations at ISECOM', href: '/experience#isecom' },
+]
+
+const headline = ['I', 'investigate', 'security', 'activity', 'and', 'write', 'up', 'what', 'the']
+
+const delay = (i: number) => ({ '--d': `${i * 40}ms` }) as CSSProperties
+/** Sibling stagger for scroll reveals: 80ms apart, capped. */
+const stagger = (i: number) => ({ '--d': `${Math.min(i, 5) * 80}ms` }) as CSSProperties
+
 export default function Home() {
-  const snap = getProject('snapstore')!
-  const others = projects.filter((p) => p.onHome)
+  const featured = projects.filter((p) => p.featured)
+  const others = projects.filter((p) => p.onHome && !p.featured)
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
-      <section className="section" aria-labelledby="intro-title">
+      <section className="hero" aria-labelledby="intro-title">
         <div className="wrap">
-          <Row
-            margin={
-              <dl className="meta">
-                <div className="meta-item">
-                  <dt>Based in</dt>
-                  <dd>{site.location}</dd>
-                </div>
-                <div className="meta-item">
-                  <dt>Availability</dt>
-                  <dd>{site.availability}</dd>
-                </div>
-                <div className="meta-item">
-                  <dt>Email</dt>
-                  <dd>
-                    <a href={`mailto:${site.email}`}>{site.email}</a>
-                  </dd>
-                </div>
-              </dl>
-            }
-          >
-            <h1 id="intro-title" className="title-name">
-              {site.name}
-            </h1>
-            <p className="role-line">
-              {site.role}, {site.degree.result}, {site.degree.institution} (2026)
-            </p>
-            <p className="lede">{site.intro}</p>
-            <div className="actions">
-              <Link className="button" href="/work/snapstore">
-                Read the Snapstore assessment
-              </Link>
-              <CvAction />
-            </div>
-          </Row>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="snapstore-title">
-        <div className="wrap">
-          <Flow
-            items={[
-              {
-                main: <h2 id="snapstore-title">{snap.title}</h2>,
-                margin: (
-                  <>
-                    <WorkTypes types={[snap.type]} />
-                    <Facts items={snap.facts} />
-                  </>
-                ),
-              },
-              { main: <p>{snap.summary}</p> },
-              {
-                main: <FindingsList findings={snapstore.findings} compact />,
-                margin: (
-                  <>
-                    <MarginNote note={{ label: 'Finding 2', tone: 'limit', text: 'Proven as a remote crash of the helper process. Code execution was not demonstrated.' }} />
-                    <MarginNote note={{ label: 'Finding 5', tone: 'limit', text: 'Needs write access to an early PATH directory first. Not a standalone remote exploit.' }} />
-                  </>
-                ),
-              },
-              { main: <EvidenceFigure evidence={evidence.traversal} />, wide: true },
-              {
-                main: (
-                  <ul className="link-list">
-                    {snap.links?.slice(0, 2).map((l) => (
-                      <li key={l.href}>
-                        <SmartLink href={l.href}>{l.label}</SmartLink>
-                      </li>
-                    ))}
-                  </ul>
-                ),
-              },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="isecom-title">
-        <div className="wrap">
-          <Flow
-            items={[
-              {
-                main: (
-                  <>
-                    <h2 id="isecom-title">{isecom.organisation}</h2>
-                    <p className="subhead">{isecom.role}</p>
-                  </>
-                ),
-                margin: (
-                  <>
-                    <WorkTypes types={isecom.types} />
-                    <Facts items={[isecom.place, isecom.dates]} />
-                  </>
-                ),
-              },
-              { main: <p>{isecom.summary[0]}</p> },
-              { main: <p>{isecom.summary[1]}</p> },
-              {
-                main: (
-                  <>
-                    <p className="small-print">{isecom.confidentiality}</p>
-                    <p>
-                      <Link className="text-link" href="/experience#isecom">
-                        More on the ISECOM work
-                      </Link>
+          <div className="window window--hero">
+            <div className="window-inner">
+              <div className="window-bar" aria-hidden="true">
+                <span className="dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+              <div className="hero-body">
+                <div className="hero-grid">
+                  <div className="hero-copy">
+                    <p className="hero-status intro-anim" style={delay(0)}>
+                      <span className="status-dot" aria-hidden="true" />
+                      {site.availability} · {site.location}
                     </p>
-                  </>
-                ),
-              },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="other-work-title">
-        <div className="wrap">
-          <Flow
-            items={[
-              { main: <h2 id="other-work-title">Other work</h2> },
-              ...others.map((p) => ({
-                main: (
-                  <div className="entry">
-                    <h3>{p.title}</h3>
-                    <p>{p.summary}</p>
-                    <p>
-                      <Link className="text-link" href={`/work#${p.slug}`}>
-                        {p.moreLabel ?? `More on ${p.title}`}
-                      </Link>
-                    </p>
+                    <h1 id="intro-title" className="hero-title">
+                      {headline.map((w, i) => (
+                        <Fragment key={i}>
+                          <span className="word" style={delay(i + 1)}>
+                            {w}
+                          </span>{' '}
+                        </Fragment>
+                      ))}
+                      <em className="word hero-serif" style={delay(headline.length + 2)}>
+                        evidence
+                      </em>{' '}
+                      <span className="word" style={delay(headline.length + 3)}>
+                        proves.
+                      </span>
+                    </h1>
+                    <div className="hero-about intro-anim" style={delay(13)}>
+                      <p className="hero-about-main">
+                        {site.name}. Cybersecurity graduate in London, looking for SOC and security analyst roles.
+                      </p>
+                      <p className="hero-about-sub">
+                        {site.degree.result}, {site.degree.title}, 2026. Client OSINT investigations at ISECOM, 2024–26.
+                      </p>
+                      <div className="actions">
+                        <Link className="button" href="/work/sentinel">
+                          See the Sentinel investigation <Arrow />
+                        </Link>
+                        <CvAction className="button button--ghost" />
+                      </div>
+                    </div>
                   </div>
-                ),
-                margin: (
-                  <>
-                    <WorkTypes types={[p.type]} />
-                    <Facts items={p.facts.slice(0, 1)} />
-                  </>
-                ),
-              })),
-              {
-                main: (
-                  <Link className="text-link" href="/work">
-                    See all work
-                  </Link>
-                ),
-              },
-            ]}
-          />
+                  <figure className="hero-portrait">
+                    <Image
+                      src={portrait}
+                      alt={`${site.name}, in a dark suit and tie`}
+                      sizes="(min-width: 52rem) 20rem, 6rem"
+                      quality={90}
+                      placeholder="blur"
+                      priority
+                    />
+                  </figure>
+                </div>
+
+                <a className="hero-down" href="#work" aria-label="Skip to selected work">
+                  <ArrowDown />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <ul className="proof" aria-label="Results at a glance">
+            {proof.map((p, i) => (
+              <li key={p.value} data-reveal style={stagger(i)}>
+                <Link href={p.href} className="proof-item">
+                  <span className="proof-value">
+                    {p.value}
+                  </span>
+                  <span className="proof-label">{p.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="background-title">
+      <section className="home-section" id="work" aria-labelledby="work-title">
         <div className="wrap">
-          <Flow
-            items={[
-              { main: <h2 id="background-title">Background</h2> },
-              { main: <p>{homeBackground.education}</p>, margin: <Facts items={[site.degree.institution, site.degree.years]} /> },
-              { main: <p>{homeBackground.work}</p>, margin: <Facts items={[bigBus.organisation, bigBus.dates]} /> },
-              {
-                main: (
-                  <>
-                    <p>{homeBackground.languages}</p>
-                    <p>
-                      <Link className="text-link" href="/experience">
-                        Experience and education
-                      </Link>
-                    </p>
-                  </>
-                ),
-              },
-            ]}
-          />
+          <div className="home-head" data-reveal>
+            <h2 id="work-title">
+              Selected <em>work</em>
+            </h2>
+            <Link className="text-link" href="/work">
+              All work <Arrow />
+            </Link>
+          </div>
+          <div className="panels">
+            {featured.map((p) => (
+              <ProjectCard key={p.slug} project={p} extra={p.slug === 'sentinel' ? <HeroTerminal /> : undefined} />
+            ))}
+          </div>
+          <div className="panels panels--grid">
+            {others.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} compact style={stagger(i)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="experience-title">
+        <div className="wrap">
+          <div className="home-head" data-reveal>
+            <h2 id="experience-title">
+              Experience and <em>education</em>
+            </h2>
+            <Link className="text-link" href="/experience">
+              Experience and education <Arrow />
+            </Link>
+          </div>
+
+          <ol className="xp">
+            <li className="xp-row xp-row--lead" data-reveal>
+              <p className="xp-when">{isecom.dates}</p>
+              <div className="xp-body">
+                <h3 className="xp-role">{isecom.role}</h3>
+                <p className="xp-org">
+                  {isecom.organisation} · {isecom.place}
+                </p>
+                <p>{isecom.intro}</p>
+                <div className="xp-cols">
+                  <div>
+                    <h4>Client investigations</h4>
+                    <ul className="xp-points">
+                      <li>OSINT on individuals, online personas, companies and organisations</li>
+                      <li>Mapping links between domains, IPs and online identities</li>
+                      <li>SpiderFoot, Shodan, WHOIS, DNS tools, LOLArchiver</li>
+                      <li>Structured reports for senior analysts and non-technical clients</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Supervised web app testing</h4>
+                    <ul className="xp-points">
+                      <li>Manual testing with Burp Suite Proxy</li>
+                      <li>Confirmed insecure cookie attributes, exposed directories and session-management weaknesses</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="small-print">{isecom.confidentiality}</p>
+              </div>
+            </li>
+
+            <li className="xp-row" data-reveal style={stagger(1)}>
+              <p className="xp-when">{site.degree.years}</p>
+              <div className="xp-body">
+                <h3 className="xp-role">{site.degree.title}</h3>
+                <p className="xp-org">
+                  {site.degree.result} · {site.degree.institution}
+                </p>
+              </div>
+            </li>
+
+            <li className="xp-row" data-reveal style={stagger(2)}>
+              <p className="xp-when">{bigBus.dates}</p>
+              <div className="xp-body">
+                <h3 className="xp-role">{bigBus.role}</h3>
+                <p className="xp-org">
+                  {bigBus.organisation} · {bigBus.place}
+                </p>
+                <p>
+                  50–100 customers a shift in English, French and Arabic. Fixed booking and ticketing problems on the
+                  spot, escalated what I couldn’t solve and trained new starters on the system.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
     </>

@@ -5,7 +5,7 @@
 export const site = {
   name: 'Salahudeen Matine',
   url: 'https://salahudeenmatine.vercel.app',
-  role: 'Cybersecurity graduate',
+  role: 'Cybersecurity graduate: SOC, detection and OSINT',
   location: 'London, UK',
   availability: 'Available now',
   email: 'salahmatine@gmail.com',
@@ -21,13 +21,13 @@ export const site = {
 
   /** Used for the page description, search results and link previews. */
   description:
-    'Cybersecurity graduate (First Class, University of West London, 2026) with client OSINT investigation experience, supervised web application testing and Python security tooling. Based in London.',
+    'London-based cybersecurity graduate: a Microsoft Sentinel investigation and detection lab, client OSINT investigations at ISECOM, and a published five-finding security assessment. First Class BSc Cybersecurity, 2026.',
 
   /** Homepage introduction. */
   intro:
-    "I've carried out OSINT investigations for real clients, done supervised web application testing and built Python security tools. Across all of it I do the same thing: collect the evidence, show what it proves, and say plainly what it doesn't.",
+    "I investigate security activity and write up what the evidence proves, and what it doesn't. I've built and triaged a Microsoft Sentinel detection end to end, reproduced five vulnerabilities in a multi-language service, and worked on client OSINT investigations at ISECOM.",
 
   /** Shown in the contact block at the foot of every page. */
   contactNote:
-    "I'm available now for graduate and junior security roles. Email is the quickest way to reach me.",
+    "I'm available now for SOC analyst and junior security roles in London. Email is the quickest way to reach me.",
 } as const

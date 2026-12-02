@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import { site } from '@/content/site'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
+import { Motion } from '@/components/Motion'
 import './globals.css'
 
 // Fonts are self-hosted (OFL licences in app/fonts), so builds never depend on Google Fonts.
@@ -13,10 +14,12 @@ const sans = localFont({
   display: 'swap',
 })
 
+// Italic serif for the one accent word in headings.
 const serif = localFont({
-  src: './fonts/literata-latin-standard-normal.woff2',
+  src: './fonts/instrument-serif-latin-400-italic.woff2',
   variable: '--font-serif',
-  weight: '200 900',
+  weight: '400',
+  style: 'italic',
   display: 'swap',
 })
 
@@ -49,7 +52,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F4F4EF',
+  themeColor: '#0D0D0D',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -64,6 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        <Motion />
       </body>
     </html>
   )

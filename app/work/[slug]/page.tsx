@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { pageMeta } from '@/lib/meta'
 import { caseStudies, getCaseStudy } from '@/content/case-studies'
 import type { Block, Evidence, Section } from '@/content/case-studies/types'
 import { Row } from '@/components/Row'
@@ -23,12 +24,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const entry = getCaseStudy(slug)
   if (!entry) return {}
-  return {
+  return pageMeta({
     title: entry.study.title,
     description: entry.study.description,
-    alternates: { canonical: `/work/${slug}` },
-    openGraph: { title: entry.study.title, description: entry.study.description, url: `/work/${slug}`, type: 'article' },
-  }
+    path: `/work/${slug}`,
+    type: 'article',
+  })
 }
 
 function blockToItem(
@@ -119,6 +120,7 @@ export default async function CaseStudyPage({ params }: Params) {
 
   return (
     <article aria-labelledby="study-title">
+      <div className="read-progress" aria-hidden="true" />
       <section className="section">
         <div className="wrap">
           <Row>
@@ -145,6 +147,18 @@ export default async function CaseStudyPage({ params }: Params) {
               {study.title}
             </h1>
             <p className="lede">{study.standfirst}</p>
+            <nav className="toc" aria-label="On this page">
+              <h2 className="overline">On this page</h2>
+              <ol>
+                {study.sections
+                  .filter((sec) => !sec.number)
+                  .map((sec) => (
+                    <li key={sec.id}>
+                      <a href={`#${sec.id}`}>{sec.title}</a>
+                    </li>
+                  ))}
+              </ol>
+            </nav>
           </Row>
         </div>
       </section>
@@ -153,7 +167,7 @@ export default async function CaseStudyPage({ params }: Params) {
           key={s.id}
           section={s}
           evidence={evidence}
-          findings={<FindingsList findings={study.findings} linkBase="#finding-" />}
+          findings={study.findings ? <FindingsList findings={study.findings} linkBase="#finding-" /> : null}
         />
       ))}
       <section className="section" aria-labelledby="sources-title">
@@ -161,8 +175,8 @@ export default async function CaseStudyPage({ params }: Params) {
           <Row>
             <h2 id="sources-title">Source material</h2>
             <p>
-              This page is based on the published report, which also includes the full request and proof output for each
-              finding.
+              {study.sourceNote ??
+                'This page is based on the published report, which also includes the full request and proof output for each finding.'}
             </p>
             <ul className="link-list">
               {study.links.map((l) => (
